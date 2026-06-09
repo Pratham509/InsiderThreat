@@ -1,0 +1,10 @@
+mysql-connector-python>=8.0.0
+python-dotenv>=1.0.0
+pandas>=1.5.0
+numpy>=1.20.0
+scikit-learn>=1.0.0
+matplotlib>=3.5.0
+seaborn>=0.11.0
+watchdog>=2.0.0
+WMI>=1.5.0; sys_platform == 'win32'
+pywin32>=300; sys_platform == 'win32'

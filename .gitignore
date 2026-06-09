@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables & secrets
+.env
+
+# Application Logs
+*.log
+employee_security.log
+
+# ML Pipeline outputs / Generated charts & CSVs
+correlation_matrix.png
+feature_distributions.png
+scored_useractivity.csv
+
+# Dataset files (if kept locally, exclude large data files)
+*.csv
+!*.env.example
+
+# IDEs & System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
