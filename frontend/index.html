@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insider Threat Detection Dashboard</title>
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i data-lucide="shield-alert" class="brand-icon"></i>
+                <h2>Sentinel<span class="highlight">AI</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="users"></i>
+                    <span>Employees</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="activity"></i>
+                    <span>System Logs</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="system-status">
+                <div class="status-indicator">
+                    <div class="pulse-dot"></div>
+                    <span>System Online</span>
+                </div>
+                <p>Markov Engine: <span id="markov-status" class="status-text">Checking...</span></p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search employees, events...">
+                </div>
+                <div class="user-profile">
+                    <div class="notification-bell">
+                        <i data-lucide="bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="avatar">Admin</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="header-title">
+                    <h1>Real-Time Threat Intelligence</h1>
+                    <p>Monitoring sequential and volumetric anomalies across the organization.</p>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon blue">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Active Sessions</h3>
+                            <p id="total-users">--</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon red">
+                            <i data-lucide="alert-triangle"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Critical Threats</h3>
+                            <p id="critical-threats">--</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon orange">
+                            <i data-lucide="eye"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Suspicious Behaviors</h3>
+                            <p id="suspicious-threats">--</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon green">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <h3>Safe Activities</h3>
+                            <p id="safe-activities">--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threat Data Grid -->
+                <div class="data-section">
+                    <div class="section-header">
+                        <h2>Monitored Employees</h2>
+                        <button class="btn-refresh" id="btn-refresh">
+                            <i data-lucide="refresh-cw"></i> Refresh Data
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee ID</th>
+                                    <th>Volumetric Score (ML)</th>
+                                    <th>Sequential Score (Markov)</th>
+                                    <th>Unified Score</th>
+                                    <th>Risk Level</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employee-table-body">
+                                <!-- Data will be populated via JS -->
+                                <tr>
+                                    <td colspan="6" class="loading-state">Loading threat intelligence data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Threat Details Modal -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-emp-id">Employee Details</h2>
+                <button class="btn-close" id="btn-close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="score-breakdown">
+                    <div class="score-item">
+                        <span class="label">Volumetric Anomaly (IF)</span>
+                        <div class="progress-bar-bg"><div class="progress-bar" id="modal-ml-score-bar"></div></div>
+                        <span class="value" id="modal-ml-score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">Sequential Anomaly (Markov)</span>
+                        <div class="progress-bar-bg"><div class="progress-bar" id="modal-seq-score-bar"></div></div>
+                        <span class="value" id="modal-seq-score">0</span>
+                    </div>
+                    <div class="score-item total">
+                        <span class="label">Unified Threat Score</span>
+                        <span class="value large" id="modal-unified-score">0</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary danger">Lock Account</button>
+                    <button class="btn-secondary">Request Audit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

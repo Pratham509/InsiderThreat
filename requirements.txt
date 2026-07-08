@@ -8,3 +8,6 @@ seaborn>=0.11.0
 watchdog>=2.0.0
 WMI>=1.5.0; sys_platform == 'win32'
 pywin32>=300; sys_platform == 'win32'
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
